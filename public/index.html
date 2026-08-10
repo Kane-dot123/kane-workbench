@@ -5091,7 +5091,8 @@ document.addEventListener('keydown', e => {
 async function loadAppData() {
   // Try to fetch from server first
   const serverData = await fetchFromServer();
-  if (serverData && Object.keys(serverData).length > 0) {
+  const hasServerData = serverData && Object.keys(serverData).length > 0;
+  if (hasServerData) {
     appData = { ...getDefaultData(), ...serverData };
     saveLocalCache();
     console.log('Data loaded from server');
@@ -5101,6 +5102,11 @@ async function loadAppData() {
     if (cached && (cached.learning?.records?.length > 0 || cached.work?.tasks?.length > 0)) {
       appData = cached;
       console.log('Using local cache');
+      // Push local data to server if server is empty
+      if (!hasServerData) {
+        console.log('Pushing local cache to server...');
+        saveToServer();
+      }
     } else {
       // Fresh data, no demo needed (user will add their own)
       appData = getDefaultData();
@@ -5122,7 +5128,7 @@ async function loadAppData() {
 
   // Load demo data if completely empty (first-time user, no server data)
   const today = getTodayStr();
-  if (appData.learning.records.length === 0 && appData.work.tasks.length === 0 && !serverData) {
+  if (appData.learning.records.length === 0 && appData.work.tasks.length === 0 && !hasServerData) {
     appData.learning.records.push(
       { id: generateId(), date: today, title: '英语学习', module: 'eng', hours: 0.5, note: '单词背诵50个' },
       { id: generateId(), date: today, title: '课程学习', module: 'course', hours: 1, note: 'React Hooks进阶' }
@@ -5171,8 +5177,9 @@ async function loadAppData() {
   // Auto-sync every 30 seconds
   setInterval(async () => {
     const fresh = await fetchFromServer();
-    if (fresh && JSON.stringify(fresh) !== JSON.stringify(appData)) {
-      appData = fresh;
+    // Only sync from server if it has actual data (prevent wiping local data with empty {})
+    if (fresh && Object.keys(fresh).length > 0 && JSON.stringify(fresh) !== JSON.stringify(appData)) {
+      appData = { ...getDefaultData(), ...fresh };
       saveLocalCache();
       applyI18n();
       renderCurrentPage();
