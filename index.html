@@ -2,7 +2,7 @@
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>写给Kane的话</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 65%,#213e37,#081519 68%);color:#ffe6bc;font:16px system-ui;text-align:center;min-height:100vh}main{max-width:530px;margin:auto;padding:30px 18px}h1{font-family:serif;font-weight:500;font-size:36px}p{line-height:1.7}.tree{position:relative;height:330px;isolation:isolate;animation:appear 2s both}.tree>button:first-child{position:absolute;inset:0;margin:auto;width:265px;background:linear-gradient(145deg,#57896a,#153e32 70%);clip-path:polygon(50% 0,69% 27%,62% 27%,83% 53%,74% 53%,99% 85%,57% 85%,57% 100%,43% 100%,43% 85%,1% 85%,26% 53%,17% 53%,38% 27%,31% 27%);border:0}.star{position:absolute;left:calc(50% - 17px);top:-15px;color:#ffe4a3;font-size:35px;pointer-events:none;text-shadow:0 0 25px gold}.light,.orn{position:absolute;transform:translate(-50%,-50%)}.light{width:5px;height:5px;border-radius:50%;background:#ffe6a6;box-shadow:0 0 9px 3px #ffda85;pointer-events:none}.orn{padding:4px;min-width:32px;background:#f5dfb8;color:#372518;border:0;border-radius:3px;box-shadow:0 2px 9px #0008}.orn img{width:34px;height:30px;object-fit:cover;display:block}.spin .orn{animation:swing 4s ease-in-out infinite alternate;animation-delay:var(--delay)}.spin .orn img{animation:pass 8s infinite;animation-delay:var(--delay)}@keyframes swing{to{transform:translate(calc(-50% + var(--drift)),-50%) rotate(12deg)}}@keyframes pass{0%,82%,100%{scale:1}91%{scale:2.3}}@keyframes appear{from{opacity:0;filter:brightness(.4)}}button{cursor:pointer;font:inherit}form,dialog{max-width:420px;margin-inline:auto;background:#fff5df;color:#2c352a;border:0;border-radius:12px;padding:22px;text-align:left}dialog{width:calc(100% - 36px)}dialog::backdrop{background:#0009}input,textarea{display:block;width:100%;margin:7px 0 16px;font:inherit;padding:8px}textarea{min-height:120px}form button,dialog button{background:#235143;color:#fff;border:0;padding:10px 15px;border-radius:5px}#photo{max-width:100%;max-height:45vh}#letter{white-space:pre-wrap;overflow-wrap:anywhere}@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 65%,#213e37,#081519 68%);color:#ffe6bc;font:16px system-ui;text-align:center;min-height:100vh}main{max-width:530px;margin:auto;padding:30px 18px}h1{font-family:serif;font-weight:500;font-size:36px}p{line-height:1.7}.tree{position:relative;height:330px;isolation:isolate;animation:appear 2s both}.tree>button:first-child{position:absolute;inset:0;margin:auto;width:265px;background:linear-gradient(145deg,#57896a,#153e32 70%);clip-path:polygon(50% 0,69% 27%,62% 27%,83% 53%,74% 53%,99% 85%,57% 85%,57% 100%,43% 100%,43% 85%,1% 85%,26% 53%,17% 53%,38% 27%,31% 27%);border:0}.star{position:absolute;left:calc(50% - 17px);top:-15px;color:#ffe4a3;font-size:35px;pointer-events:none;text-shadow:0 0 25px gold}.light,.orn{position:absolute;transform:translate(-50%,-50%)}.light{width:5px;height:5px;border-radius:50%;background:#ffe6a6;box-shadow:0 0 9px 3px #ffda85;pointer-events:none}.orn{padding:4px;min-width:32px;background:#f5dfb8;color:#372518;border:0;border-radius:3px;box-shadow:0 2px 9px #0008}.orn img{width:34px;height:30px;object-fit:cover;display:block}.spin .orn{animation:swing 4s ease-in-out infinite alternate;animation-delay:var(--delay)}.spin .orn img{animation:pass 8s infinite;animation-delay:var(--delay)}@keyframes swing{to{transform:translate(calc(-50% + var(--drift)),-50%) rotate(12deg)}}@keyframes pass{0%,82%,100%{scale:1}91%{scale:2.3}}@keyframes appear{from{opacity:0;filter:brightness(.4)}}button{cursor:pointer;font:inherit}form,dialog{max-width:420px;margin-inline:auto;background:#fff5df;color:#2c352a;border:0;border-radius:12px;padding:22px;text-align:left}dialog{width:calc(100% - 36px)}dialog::backdrop{background:#0009}input,textarea{display:block;width:100%;margin:7px 0 16px;font:inherit;padding:8px}textarea{min-height:120px}form button,dialog button{background:#235143;color:#fff;border:0;padding:10px 15px;border-radius:5px}#photo{max-width:100%;max-height:45vh}#photo-original{color:#235143}#photo-status{margin:0}#letter{white-space:pre-wrap;overflow-wrap:anywhere}@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
 .scene{position:relative;isolation:isolate;width:min(720px,calc(100vw - 24px));left:50%;transform:translateX(-50%);padding:38px 0 180px;overflow:hidden;border-radius:46% 46% 20px 20px / 13% 13% 20px 20px;background:#152c42}
 #winter{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .scene .tree{width:min(100%,300px);margin:auto}
@@ -89,7 +89,7 @@
   <input id="attachment" type="file" name="photo" accept="image/jpeg,image/png,image/webp">
   <button type="submit">寄给 Kane</button>
 </form>
-<dialog id="detail"><img id="photo" alt="合照"><h2 id="author"></h2><p id="letter"></p><button id="close">合上信纸</button></dialog></main>
+<dialog id="detail"><h2 id="author"></h2><p id="letter"></p><p id="photo-status" role="status" hidden></p><img id="photo" alt="合照" decoding="async" hidden><p id="photo-actions" hidden><a id="photo-original" target="_blank" rel="noopener">查看原图</a></p><button id="close">合上信纸</button></dialog></main>
 <script>
 const $=id=>document.getElementById(id);
 const demo=location.protocol==='file:'; const owner=location.search==='?inbox';
@@ -198,9 +198,22 @@ async function api(path,options){const r=await fetch(path,options);if(!r.ok)thro
 function openLetter(item) {
  $('author').textContent=item.name||'一位朋友';
  $('letter').textContent=item.message;
- const photo=$('photo');
- photo.hidden=!item.photo;
- if(item.photo)photo.src=item.photo;else photo.removeAttribute('src');
+ const photo=$('photo'), photoStatus=$('photo-status'), original=$('photo-original');
+ photo.hidden=true;
+ photoStatus.hidden=!item.photo;
+ $('photo-actions').hidden=!item.photo||demo;
+ if(item.photo){
+   const preview=demo?item.photo:item.photo+'/preview';
+   original.href=item.photo;
+   photoStatus.textContent='照片加载中…';
+   photo.onload=()=>{photo.hidden=false;photoStatus.hidden=true};
+   photo.onerror=()=>{photoStatus.textContent='预览暂时打不开，可查看原图。'};
+   photo.src=preview;
+   if(photo.complete&&photo.naturalWidth>0)photo.onload();
+ }else{
+   photo.removeAttribute('src');
+   original.removeAttribute('href');
+ }
  tree.classList.remove('spin');
  $('detail').showModal();
 }
@@ -221,7 +234,11 @@ function render(count,photos,items=[]){
  decorations.forEach((item,i)=>{
  const e=document.createElement(item.placeholder?'span':'button'),y=19+(i*19%62);
  e.className='orn';e.style.top=y+'%';e.style.left=(50+Math.sin(i*2.38+.9)*y*.36)+'%';e.style.setProperty('--drift',(i%2?1:-1)*60+'px');e.style.setProperty('--delay',-i*.65+'s');
- if(item.photo){const img=new Image();img.src=item.photo;img.alt='打开合照和信';e.append(img)}else e.textContent=item.frame?'▣':'✉';
+ if(item.thumbnail){
+   const img=new Image();
+   img.src=item.thumbnail;img.alt='打开合照和信';img.decoding='async';
+   e.append(img);
+ }else e.textContent=item.photo||item.frame?'▣':'✉';
  if(!item.placeholder)e.onclick=()=>openLetter(item);
  tree.append(e)
  });

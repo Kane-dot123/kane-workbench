@@ -7,10 +7,12 @@ import threading
 import time
 from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from io import BytesIO
 from pathlib import Path
 from urllib.parse import urlsplit
 
 import psycopg
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent
 DATABASE_URL = os.environ["DATABASE_URL"]
@@ -30,8 +32,15 @@ def create_tables():
                 name text NOT NULL,
                 message text NOT NULL,
                 mime text,
-                photo bytea
+                photo bytea,
+                photo_preview bytea,
+                photo_thumbnail bytea
             )
+        """)
+        db.execute("""
+            ALTER TABLE letters
+            ADD COLUMN IF NOT EXISTS photo_preview bytea,
+            ADD COLUMN IF NOT EXISTS photo_thumbnail bytea
         """)
 
 
@@ -40,6 +49,28 @@ MAX_LETTERS = 200
 MAX_PHOTO_BYTES = 256 * 1024 * 1024
 post_times = deque()
 post_lock = threading.Lock()
+preview_lock = threading.Lock()
+
+
+def photo_derivatives(data):
+    if data is None:
+        return None, None
+    try:
+        with preview_lock, Image.open(BytesIO(data)) as source:
+            if source.width * source.height > 24_000_000:
+                return None, None
+            image = ImageOps.exif_transpose(source)
+            image.thumbnail((1200, 1200))
+            if image.mode not in ("RGB", "RGBA"):
+                image = image.convert("RGBA" if "transparency" in image.info or "A" in image.getbands() else "RGB")
+            preview = BytesIO()
+            image.save(preview, "WEBP", quality=76)
+            image.thumbnail((96, 96))
+            thumbnail = BytesIO()
+            image.save(thumbnail, "WEBP", quality=72)
+            return preview.getvalue(), thumbnail.getvalue()
+    except (OSError, ValueError, Image.DecompressionBombError):
+        return None, None
 
 
 def allow_post():
@@ -86,9 +117,23 @@ class App(BaseHTTPRequestHandler):
             self.result({"letters": letters, "photos": photos})
         elif url.path == "/api/inbox":
             with connect() as db:
-                rows = db.execute("SELECT id, name, message, photo IS NOT NULL FROM letters ORDER BY id DESC").fetchall()
-            self.result([{"name": name, "message": content, "photo": f"/photo/{key}" if has_photo else None}
-                         for key, name, content, has_photo in rows])
+                rows = db.execute("""
+                    SELECT id, name, message, photo IS NOT NULL,
+                           CASE WHEN row_number() OVER (ORDER BY id DESC) <= 14
+                                THEN photo_thumbnail END
+                    FROM letters ORDER BY id DESC
+                """).fetchall()
+            self.result([
+                {
+                    "name": name,
+                    "message": content,
+                    "photo": f"/photo/{key}" if has_photo else None,
+                    "thumbnail": "data:image/webp;base64," + base64.b64encode(thumb).decode() if thumb else None,
+                }
+                for key, name, content, has_photo, thumb in rows
+            ])
+        elif match := re.fullmatch(r"/photo/([0-9]{1,18})/preview", url.path):
+            self.send_photo_preview(int(match[1]))
         elif re.fullmatch(r"/photo/[0-9]{1,18}", url.path):
             with connect() as db:
                 row = db.execute("SELECT mime, photo FROM letters WHERE id = %s", (int(url.path[7:]),)).fetchone()
@@ -98,6 +143,27 @@ class App(BaseHTTPRequestHandler):
                 self.result({"error": "not found"}, 404)
         else:
             self.result({"error": "not found"}, 404)
+
+    def send_photo_preview(self, key):
+        with connect() as db:
+            row = db.execute("SELECT photo_preview FROM letters WHERE id = %s", (key,)).fetchone()
+            if not row:
+                self.result({"error": "not found"}, 404)
+                return
+            preview = row[0]
+            if preview is None:
+                original = db.execute("SELECT photo FROM letters WHERE id = %s", (key,)).fetchone()
+                preview, thumbnail = photo_derivatives(original[0] if original else None)
+                if preview is not None:
+                    db.execute(
+                        """UPDATE letters SET photo_preview = %s, photo_thumbnail = %s
+                           WHERE id = %s AND photo_preview IS NULL""",
+                        (preview, thumbnail, key),
+                    )
+        if preview is None:
+            self.result({"error": "preview unavailable"}, 404)
+        else:
+            self.respond(200, preview, "image/webp")
 
     def do_POST(self):
         if self.path != "/api/letters":
@@ -134,6 +200,7 @@ class App(BaseHTTPRequestHandler):
         except (ValueError, AttributeError, TypeError, KeyError):
             self.result({"error": "invalid letter"}, 400)
             return
+        preview, thumbnail = photo_derivatives(photo)
         with connect() as db:
             db.execute("LOCK TABLE letters IN SHARE ROW EXCLUSIVE MODE")
             count, photo_bytes = db.execute(
@@ -143,7 +210,11 @@ class App(BaseHTTPRequestHandler):
                 db.rollback()
                 self.result({"error": "inbox full"}, 507)
                 return
-            db.execute("INSERT INTO letters (name, message, mime, photo) VALUES (%s, %s, %s, %s)", (name, content, mime, photo))
+            db.execute(
+                """INSERT INTO letters (name, message, mime, photo, photo_preview, photo_thumbnail)
+                   VALUES (%s, %s, %s, %s, %s, %s)""",
+                (name, content, mime, photo, preview, thumbnail),
+            )
         self.result({"ok": True}, 201)
 
 if __name__ == "__main__":
