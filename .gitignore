@@ -1,3 +1,5 @@
-node_modules/
-data/users.json
-data/userdata/
+.env
+.env.*
+__pycache__/
+*.db
+*.sqlite*

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>写给Kane的话</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 65%,#213e37,#081519 68%);color:#ffe6bc;font:16px system-ui;text-align:center;min-height:100vh}main{max-width:530px;margin:auto;padding:30px 18px}h1{font-family:serif;font-weight:500;font-size:36px}p{line-height:1.7}.tree{position:relative;height:330px;isolation:isolate;animation:appear 2s both}.tree>button:first-child{position:absolute;inset:0;margin:auto;width:265px;background:linear-gradient(145deg,#57896a,#153e32 70%);clip-path:polygon(50% 0,69% 27%,62% 27%,83% 53%,74% 53%,99% 85%,57% 85%,57% 100%,43% 100%,43% 85%,1% 85%,26% 53%,17% 53%,38% 27%,31% 27%);border:0}.star{position:absolute;left:calc(50% - 17px);top:-15px;color:#ffe4a3;font-size:35px;pointer-events:none;text-shadow:0 0 25px gold}.light,.orn{position:absolute;transform:translate(-50%,-50%)}.light{width:5px;height:5px;border-radius:50%;background:#ffe6a6;box-shadow:0 0 9px 3px #ffda85;pointer-events:none}.orn{padding:4px;min-width:32px;background:#f5dfb8;color:#372518;border:0;border-radius:3px;box-shadow:0 2px 9px #0008}.orn img{width:34px;height:30px;object-fit:cover;display:block}.spin .orn{animation:swing 4s ease-in-out infinite alternate;animation-delay:var(--delay)}.spin .orn img{animation:pass 8s infinite;animation-delay:var(--delay)}@keyframes swing{to{transform:translate(calc(-50% + var(--drift)),-50%) rotate(12deg)}}@keyframes pass{0%,82%,100%{scale:1}91%{scale:2.3}}@keyframes appear{from{opacity:0;filter:brightness(.4)}}button{cursor:pointer;font:inherit}form,dialog{max-width:420px;margin-inline:auto;background:#fff5df;color:#2c352a;border:0;border-radius:12px;padding:22px;text-align:left}dialog{width:calc(100% - 36px)}dialog::backdrop{background:#0009}input,textarea{display:block;width:100%;margin:7px 0 16px;font:inherit;padding:8px}textarea{min-height:120px}form button,dialog button{background:#235143;color:#fff;border:0;padding:10px 15px;border-radius:5px}#photo{max-width:100%;max-height:45vh}#letter{white-space:pre-wrap;overflow-wrap:anywhere}@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
+.scene{position:relative;isolation:isolate;width:min(720px,calc(100vw - 24px));left:50%;transform:translateX(-50%);padding:38px 0 180px;overflow:hidden;border-radius:46% 46% 20px 20px / 13% 13% 20px 20px;background:#152c42}
+#winter{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scene .tree{width:min(100%,300px);margin:auto}
+.scene .tree>button:first-child{width:min(265px,67vw)}
+/* Winter stationery */
+#write {
+  max-width: 460px;
+  margin: 22px auto 0;
+  padding: clamp(20px, 6vw, 34px);
+  border: 1px solid #e7cc9d;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 95% 0%, #f2dbaf 0, transparent 42%), linear-gradient(155deg,#fffbf0,#f9ecd4);
+  color: #233d37;
+  box-shadow: 0 18px 45px #06151a88, inset 0 0 0 5px #ffffff54;
+}
+.letter-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 24px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #d7bf97;
+}
+.letter-heading h2 { margin: 0; font: 600 clamp(21px,5vw,26px)/1.35 Georgia,"Songti SC",serif; }
+.letter-seal {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#aa4c55,#7c303a);
+  box-shadow: inset 0 0 0 3px #ffffff26,0 2px 5px #50272735;
+  color: #ffe7b7;
+  font-size: 24px;
+}
+#write label { display: block; font-size: 15px; font-weight: 650; }
+#write label span { color: #665740; font-size: .83em; font-weight: 400; }
+#write input, #write textarea {
+  margin: 7px 0 19px;
+  padding: 11px 13px;
+  border: 1px solid #cabb9f;
+  border-radius: 10px;
+  background: #fffdf8;
+  color: #263d36;
+  font-size: 16px;
+}
+#write textarea { min-height: 132px; line-height: 1.65; resize: vertical; }
+#write :is(input,textarea,button):focus-visible { outline: 2px solid #377263; outline-offset: 3px; }
+#write input[type=file] { padding: 7px; border-style: dashed; background: #fdf7eb; font-size: 14px; }
+#write input::file-selector-button {
+  margin-inline-end: 8px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: #e1e9dc;
+  color: #21463c;
+  font: inherit;
+  cursor: pointer;
+}
+#write button {
+  width: 100%;
+  min-height: 47px;
+  border: 1px solid #497461;
+  border-radius: 10px;
+  background: linear-gradient(135deg,#2b5d4c,#174136);
+  color: #fff4d9;
+  font-weight: 650;
+}
+#write button:hover:enabled { background: #306353; }
+#write button:disabled { opacity: .65; cursor: wait; }
+#inbox-list button {margin:4px;padding:8px 12px;border:1px solid #ffd294;border-radius:6px;background:#f5dfb8;color:#372518}
+</style>
+<main><h1>写给Kane的话</h1><p id="intro">把想说的话，挂在这棵树上。</p><div class="scene"><canvas id="winter" aria-hidden="true"></canvas><div class="tree" id="tree"><button type="button" id="branches" aria-label="点亮圣诞树"></button><span class="star" aria-hidden="true">✦</span></div></div><p id="counts"></p><p id="status" role="status"></p><section id="inbox-list" aria-label="收件箱" hidden></section>
+<form id="write">
+  <div class="letter-heading">
+    <span class="letter-seal" aria-hidden="true">✉</span>
+    <h2>想对Kane说的话</h2>
+  </div>
+  <label for="nickname">昵称 <span>（选填）</span></label>
+  <input id="nickname" name="name" maxlength="60" placeholder="你想怎么署名？">
+  <label for="message">想对Kane说的话</label>
+  <textarea id="message" name="message" required maxlength="4000" placeholder="写下一句祝福，或一段想留下的回忆……"></textarea>
+  <label for="attachment">我们的合照 <span>（选填）</span></label>
+  <input id="attachment" type="file" name="photo" accept="image/jpeg,image/png,image/webp">
+  <button type="submit">寄给 Kane</button>
+</form>
+<dialog id="detail"><img id="photo" alt="合照"><h2 id="author"></h2><p id="letter"></p><button id="close">合上信纸</button></dialog></main>
+<script>
+const $=id=>document.getElementById(id);
+const demo=location.protocol==='file:'; const owner=location.search==='?inbox';
+const tree=$('tree'), status=$('status');
+const winter = $('winter');
+const pen = winter.getContext('2d');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+function ellipse(x,y,rx,ry,color) {
+ pen.beginPath();
+ pen.ellipse(x,y,rx,ry,0,0,Math.PI*2);
+ pen.fillStyle=color;
+ pen.fill();
+}
+function path(points,color,width) {
+ pen.beginPath();
+ points.forEach(([x,y],i)=>i ? pen.lineTo(x,y) : pen.moveTo(x,y));
+ if(width) {
+  pen.strokeStyle=color;
+  pen.lineWidth=width;
+  pen.lineJoin=pen.lineCap='round';
+  pen.stroke();
+ } else {
+  pen.closePath();
+  pen.fillStyle=color;
+  pen.fill();
+ }
+}
+function dancer(x,y,scale,phase,coat,scarf,pose) {
+ const swing=Math.sin(phase);
+ pen.save();
+ pen.translate(x,y);
+ pen.scale(scale*(pose===2?-1:1),scale);
+ ellipse(0,1,22,3.5,'#46667c65');
+ pen.translate(0,-Math.abs(swing)*(pose===0?9:4));
+ pen.rotate(swing*.12);
+ for(const side of [-1,1]){
+  const foot=side*(11+swing*9)+(pose===4?side*5:0), hand=side*(pose===3?21:25);
+  const reach=-50+swing*side*7-(pose===1&&side===-1?12:0)-(pose===3?20:0)+(pose===4&&side===1?11:0);
+  path([[side*5,-25],[side*8,-13],[foot,-3]],'#39435c',6);
+  ellipse(foot,-2,5,3,'#2d344a');
+  path([[side*7,-50],[side*16,-47],[hand,reach]],coat,6);
+  ellipse(hand,reach,3,3,'#f9d4b6');
+ }
+ path([[-8,-53],[8,-53],[12,-35],[17,-25],[0,-22],[-17,-25],[-12,-35]],coat);
+ path([[-7,-51],[-17,-49],[-33,-45+swing*7]],scarf,5);
+ path([[-7,-51],[8,-51]],scarf,5);
+ ellipse(-5,-61,9,12,'#493042');
+ ellipse(2,-61,8.5,9,'#f9d4b6');
+ ellipse(6,-62,1,1,'#483744');
+ ellipse(-3,-70,12,5,coat);
+ ellipse(-5,-75,8,5,coat);
+ ellipse(-8,-81,3,3,scarf);
+ pen.restore();
+}
+function snowScene(ms){
+ const w=winter.clientWidth,h=winter.clientHeight,d=Math.min(devicePixelRatio||1,2);
+ if(!w||!h)return;
+ if(winter.width!==Math.round(w*d)||winter.height!==Math.round(h*d)){
+  winter.width=Math.round(w*d);
+  winter.height=Math.round(h*d);
+ }
+ pen.setTransform(d,0,0,d,0,0);
+ const t=calm.matches?0:ms/1000;
+ const sky=pen.createLinearGradient(0,0,0,h);
+ sky.addColorStop(0,'#101d39');
+ sky.addColorStop(1,'#709aaa');
+ pen.fillStyle=sky;
+ pen.fillRect(0,0,w,h);
+ ellipse(w*.79,76,30,30,'#fff0c422');
+ ellipse(w*.79,76,19,19,'#fff0cf');
+ for(let i=0;i<14;i++){
+  const x=w*(i+.4)/14, base=h-55+(i%3)*12, height=40+i*31%114;
+  path([[x,base-height],[x-height*.28,base],[x+height*.28,base]],i%2?'#304c62':'#37596e');
+ }
+ ellipse(w*.25,h+9,w*.73,101,'#a2bccb');
+ ellipse(w*.83,h+21,w*.72,112,'#b6cdd5');
+ ellipse(w*.52,h+48,w*.75,117,'#d3e2e5');
+ for(let i=0;i<66;i++){
+  const x=(w+(i*137%617)*w/617+Math.sin(t+i)*10)%w;
+  const y=((i*79%421)*h/421+t*(7+i%11))%h;
+  const radius=.6+i%4*.4;
+  ellipse(x,y,radius,radius,'#fffaf0aa');
+ }
+ const size=Math.min(1.24,w/465);
+ dancer(w*.11+Math.sin(t*1.6)*w*.010,h-36,size,t*4,'#bb5268','#ffd186',0);
+ dancer(w*.305+Math.sin(t*1.2+2)*w*.010,h-15,size*1.03,t*3.1+2,'#d88c3a','#fff1b5',3);
+ dancer(w*.50+Math.sin(t*.9+1)*w*.012,h-32,size*.94,t*2.7+1,'#896db0','#ffd3e4',1);
+ dancer(w*.695+Math.sin(t*1.1+3)*w*.010,h-16,size,t*2.9+3,'#527eac','#fce7b4',4);
+ dancer(w*.89+Math.sin(t*1.3+2)*w*.010,h-34,size*1.04,t*3.4+2,'#378981','#ffbb8b',2);
+}
+if(pen){
+ let request;
+ function animateSnow(ms){
+  snowScene(ms);
+  if(!calm.matches)request=requestAnimationFrame(animateSnow);
+ }
+ calm.addEventListener('change',()=>{
+  cancelAnimationFrame(request);
+  animateSnow(performance.now());
+ });
+ new ResizeObserver(()=>snowScene(performance.now())).observe(winter);
+ animateSnow(performance.now());
+}
+const samples=[{name:'预览示例',message:'愿你今年也有很多值得庆祝的小事。'}];
+async function api(path,options){const r=await fetch(path,options);if(!r.ok)throw Error(r.status);return r.json()}
+function openLetter(item) {
+ $('author').textContent=item.name||'一位朋友';
+ $('letter').textContent=item.message;
+ const photo=$('photo');
+ photo.hidden=!item.photo;
+ if(item.photo)photo.src=item.photo;else photo.removeAttribute('src');
+ tree.classList.remove('spin');
+ $('detail').showModal();
+}
+function render(count,photos,items=[]){
+ const list=$('inbox-list');
+ list.replaceChildren();
+ if(owner)items.forEach((item,i)=>{
+   const entry=document.createElement('button');
+   entry.type='button';
+   entry.textContent='✉ '+(item.name||'一位朋友')+' · '+(items.length-i);
+   entry.onclick=()=>openLetter(item);
+   list.append(entry);
+ });
+ $('counts').textContent='已挂上 '+count+' 封信 · '+photos+' 张合照';
+ tree.querySelectorAll('.orn,.light').forEach(e=>e.remove());
+ for(let i=0;i<34;i++){const y=12+(i*29%68);const l=document.createElement('i');l.className='light';l.style.top=y+'%';l.style.left=(50+Math.sin(i*2.4)*y*.36)+'%';tree.append(l)}
+ const decorations=items.length?items.slice(0,14):Array.from({length:Math.min(count,14)},(_,i)=>({placeholder:true,frame:i<photos}));
+ decorations.forEach((item,i)=>{
+ const e=document.createElement(item.placeholder?'span':'button'),y=19+(i*19%62);
+ e.className='orn';e.style.top=y+'%';e.style.left=(50+Math.sin(i*2.38+.9)*y*.36)+'%';e.style.setProperty('--drift',(i%2?1:-1)*60+'px');e.style.setProperty('--delay',-i*.65+'s');
+ if(item.photo){const img=new Image();img.src=item.photo;img.alt='打开合照和信';e.append(img)}else e.textContent=item.frame?'▣':'✉';
+ if(!item.placeholder)e.onclick=()=>openLetter(item);
+ tree.append(e)
+ });
+}
+$('branches').onclick=()=>tree.classList.toggle('spin');
+$('close').onclick=()=>$('detail').close();
+async function refresh(){
+ if(demo){render(samples.length,samples.filter(x=>x.photo).length,owner?samples:[]);return}
+ if(owner){const items=await api('/api/inbox');render(items.length,items.filter(x=>x.photo).length,items)}
+ else {const {letters,photos}=await api('/api/counts');render(letters,photos)}
+}
+
+if(demo)status.textContent='本地演示 · 内容仅在本页临时显示';
+$('write').onsubmit=async e=>{
+ e.preventDefault();const form=e.currentTarget, button=form.querySelector('button');button.disabled=true;
+ try{const data=new FormData(form),file=data.get('photo');if(file.size>5*1024*1024)throw Error('size');
+ const photo=file.size?await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)}):null;
+ const item={name:data.get('name'),message:data.get('message'),photo};
+ if(demo)samples.push(item);else await api('/api/letters',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item)});
+ form.reset();status.textContent=demo?'演示完成，树上亮起了一盏新灯。':'信已寄出，树上亮起了一盏新灯。';await refresh();tree.animate([{filter:'brightness(1.7)'},{filter:'brightness(1)'}],1000);
+ }catch(err){status.textContent=err.message==='size'?'请选择 5 MB 以内的合照。':'暂时无法完成，请稍后再试。'}finally{button.disabled=false}
+};
+async function start(){
+ 
+ if(owner){
+   $('write').hidden=true;
+   $('inbox-list').hidden=false;
+   $('intro').textContent='点选树上的挂件或下方的信封，拆开朋友寄来的信。';
+ }
+ await refresh();
+}
+start().catch(()=>status.textContent='暂时无法读取圣诞树，请重新打开页面。');
+</script></html>

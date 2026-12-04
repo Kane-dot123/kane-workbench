@@ -1,10 +1,14 @@
 services:
   - type: web
-    name: kane-workbench
-    env: node
-    buildCommand: npm install
-    startCommand: node server.js
+    name: kane-letters
+    runtime: python
     plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /health
     envVars:
       - key: DATABASE_URL
         sync: false
+      - key: KANE_PASSWORD
+        generateValue: true
